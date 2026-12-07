@@ -144,7 +144,7 @@ static bool ksu_is_zygote_or_adbd(const char *name, size_t len)
  * return non-zero -> Further checks should be continued afterwards
  */
 int ksu_handle_execveat_init(struct filename *filename, struct user_arg_ptr *argv_user, struct user_arg_ptr *envp_user) {
-    if (current->pid != 1 && is_init(get_current_cred())) {
+    if (current->pid != 1 && is_init(current_cred())) {
         int ret;
         if (unlikely(strcmp(filename->name, KSUD_PATH) == 0)) {
             const char __user *argv_user_ptr = get_user_arg_ptr(*argv_user, 0);
